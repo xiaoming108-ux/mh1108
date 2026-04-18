@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基础练习</title>
+    <style>
+        /* 页面基础样式 */
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        /* 每个练习区域的卡片样式 */
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #2196F3;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        /* 代码块样式 */
+        .code-block {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        /* 结果显示区域样式 */
+        .result {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 0 6px 6px 0;
+            font-family: 'Consolas', monospace;
+            white-space: pre-wrap;
+        }
+        .result-label {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 JavaScript 基础练习</h1>
+
+    <!-- 区域1：变量定义 -->
+    <div class="section">
+        <h2>1. 变量定义（let / const / var）</h2>
+        <div class="code-block" id="code1"></div>
+        <div class="result-label">📋 运行结果：</div>
+        <div class="result" id="result1"></div>
+    </div>
+
+    <!-- 区域2：变量类型 -->
+    <div class="section">
+        <h2>2. 变量类型（数字、字符串、布尔、数组、对象）</h2>
+        <div class="code-block" id="code2"></div>
+        <div class="result-label">📋 运行结果：</div>
+        <div class="result" id="result2"></div>
+    </div>
+
+    <!-- 区域3：表达式 -->
+    <div class="section">
+        <h2>3. 表达式（算术、比较、逻辑）</h2>
+        <div class="code-block" id="code3"></div>
+        <div class="result-label">📋 运行结果：</div>
+        <div class="result" id="result3"></div>
+    </div>
+
+    <!-- 区域4：流程控制 -->
+    <div class="section">
+        <h2>4. 流程控制（if-else、for循环、while循环）</h2>
+        <div class="code-block" id="code4"></div>
+        <div class="result-label">📋 运行结果：</div>
+        <div class="result" id="result4"></div>
+    </div>
+
+    <!-- 区域5：函数 -->
+    <div class="section">
+        <h2>5. 函数（普通函数、箭头函数）</h2>
+        <div class="code-block" id="code5"></div>
+        <div class="result-label">📋 运行结果：</div>
+        <div class="result" id="result5"></div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 通用工具函数
+        // ==========================================
+
+        /**
+         * 用于收集输出内容的辅助类
+         * 可以同时输出到页面和浏览器控制台
+         */
+        class OutputCollector {
+            constructor() {
+                this.lines = []; // 存储所有输出行
+            }
+
+            // 添加一行输出
+            log(message) {
+                this.lines.push(String(message));
+                console.log(message); // 同步输出到控制台
+            }
+
+            // 添加一个空行
+            emptyLine() {
+                this.lines.push('');
+            }
+
+            // 获取所有输出内容，用换行符连接
+            getOutput() {
+                return this.lines.join('\n');
+            }
+        }
+
+        // ==========================================
+        // 1. 变量定义练习（let / const / var）
+        // ==========================================
+        function practiceVariables() {
+            const out = new OutputCollector();
+            out.log('=== 变量定义练习 ===');
+            out.emptyLine();
+
+            // var：函数作用域，可重复声明（ES5旧方式，不推荐）
+            var name = 'Alice';
+            out.log('【var】name = ' + name + '  （函数作用域，可重复声明）');
+            var name = 'Bob'; // 不会报错，覆盖前一个值
+            out.log('【var】重新声明 name = ' + name);
+            out.emptyLine();
+
+            // let：块级作用域，不可重复声明，可重新赋值（ES6推荐用于可变变量）
+            let age = 20;
+            out.log('【let】age = ' + age + '  （块级作用域，可重新赋值）');
+            age = 21; // 可以重新赋值
+            out.log('【let】重新赋值 age = ' + age);
+            out.emptyLine();
+
+            // const：块级作用域，不可重复声明，不可重新赋值（ES6推荐用于常量）
+            const PI = 3.14159;
+            out.log('【const】PI = ' + PI + '  （块级作用域，不可重新赋值）');
+            // const PI = 3.14; // 报错：重复声明
+            // PI = 3.14;       // 报错：给常量赋值
+            out.emptyLine();
+
+            // 块级作用域演示
+            out.log('--- 块级作用域演示 ---');
+            if (true) {
+                var varInBlock = '我在if里用var定义';
+                let letInBlock = '我在if里用let定义';
+                out.log('块内访问 letInBlock = ' + letInBlock);
+            }
+            out.log('块外访问 varInBlock = ' + varInBlock); // var可以访问
+            // out.log('块外访问 letInBlock = ' + letInBlock); // let访问会报错
+            out.log('说明：var 会提升到函数作用域，let/const 只在块内有效');
+
+            return out.getOutput();
+        }
+
+        // ==========================================
+        // 2. 变量类型练习
+        // ==========================================
+        function practiceTypes() {
+            const out = new OutputCollector();
+            out.log('=== 变量类型练习 ===');
+            out.emptyLine();
+
+            // 数字（Number）：整数和浮点数
+            let num = 42;
+            let floatNum = 3.14;
+            out.log('【数字】num = ' + num + ', 类型: ' + typeof num);
+            out.log('【数字】floatNum = ' + floatNum + ', 类型: ' + typeof floatNum);
+            out.emptyLine();
+
+            // 字符串（String）：用单引号、双引号或反引号包裹
+            let str = 'Hello, JavaScript!';
+            let templateStr = `当前数字是：${num}`; // 模板字符串，可嵌入表达式
+            out.log('【字符串】str = "' + str + '", 类型: ' + typeof str);
+            out.log('【模板字符串】templateStr = "' + templateStr + '"');
+            out.emptyLine();
+
+            // 布尔（Boolean）：true 或 false
+            let isActive = true;
+            let isCompleted = false;
+            out.log('【布尔】isActive = ' + isActive + ', 类型: ' + typeof isActive);
+            out.log('【布尔】isCompleted = ' + isCompleted);
+            out.emptyLine();
+
+            // 数组（Array）：有序的数据集合
+            let fruits = ['苹果', '香蕉', '橙子'];
+            out.log('【数组】fruits = [' + fruits.map(f => '"' + f + '"').join(', ') + ']');
+            out.log('  - 长度：' + fruits.length);
+            out.log('  - 第一个元素：' + fruits[0]);
+            out.log('  - 最后一个元素：' + fruits[fruits.length - 1]);
+            out.emptyLine();
+
+            // 对象（Object）：键值对的集合
+            let person = {
+                name: '张三',
+                age: 25,
+                isStudent: false,
+                hobbies: ['读书', '编程', '游泳'],
+                // 对象方法
+                sayHello: function() {
+                    return '你好，我是' + this.name;
+                }
+            };
+            out.log('【对象】person = {');
+            out.log('  name: "' + person.name + '",');
+            out.log('  age: ' + person.age + ',');
+            out.log('  isStudent: ' + person.isStudent + ',');
+            out.log('  hobbies: [' + person.hobbies.map(h => '"' + h + '"').join(', ') + ']');
+            out.log('}');
+            out.log('  - 调用方法：person.sayHello() => "' + person.sayHello() + '"');
+            out.log('  - 使用点号访问：person.age = ' + person.age);
+            out.log('  - 使用括号访问：person["name"] = ' + person['name']);
+
+            return out.getOutput();
+        }
+
+        // ==========================================
+        // 3. 表达式练习
+        // ==========================================
+        function practiceExpressions() {
+            const out = new OutputCollector();
+            out.log('=== 表达式练习 ===');
+            out.emptyLine();
+
+            // 算术表达式
+            out.log('--- 算术表达式 ---');
+            let a = 10, b = 3;
+            out.log('a = ' + a + ', b = ' + b);
+            out.log('a + b  = ' + (a + b) + '  （加法）');
+            out.log('a - b  = ' + (a - b) + '  （减法）');
+            out.log('a * b  = ' + (a * b) + '  （乘法）');
+            out.log('a / b  = ' + (a / b) + '  （除法）');
+            out.log('a % b  = ' + (a % b) + '  （取余/模运算）');
+            out.log('a ** b = ' + (a ** b) + ' （幂运算，a的b次方）');
+            out.emptyLine();
+
+            // 自增自减
+            let c = 5;
+            out.log('c = ' + c);
+            out.log('c++ => ' + (c++) + '  （先返回值，再加1，现在c=' + c + '）');
+            out.log('++c => ' + (++c) + '  （先加1，再返回值，现在c=' + c + '）');
+            out.emptyLine();
+
+            // 比较表达式
+            out.log('--- 比较表达式 ---');
+            let x = 5, y = '5';
+            out.log('x = ' + x + ' (数字), y = "' + y + '" (字符串)');
+            out.log('x == y  => ' + (x == y) + '  （松散相等，只比较值，不比较类型）');
+            out.log('x === y => ' + (x === y) + ' （严格相等，值和类型都相同才为true）★推荐');
+            out.log('x != y  => ' + (x != y) + '  （松散不等）');
+            out.log('x !== y => ' + (x !== y) + ' （严格不等）★推荐');
+            out.log('x > 3   => ' + (x > 3) + '  （大于）');
+            out.log('x <= 5  => ' + (x <= 5) + ' （小于等于）');
+            out.emptyLine();
+
+            // 逻辑表达式
+            out.log('--- 逻辑表达式 ---');
+            let p = true, q = false;
+            out.log('p = ' + p + ', q = ' + q);
+            out.log('p && q => ' + (p && q) + ' （逻辑与：两者都为true才为true）');
+            out.log('p || q => ' + (p || q) + ' （逻辑或：至少一个为true就为true）');
+            out.log('!p     => ' + (!p) + '    （逻辑非：取反）');
+            out.log('!q     => ' + (!q) + '   （逻辑非：取反）');
+            out.emptyLine();
+
+            // 短路求值
+            out.log('--- 短路求值 ---');
+            out.log('true && "hello" => "' + (true && 'hello') + '" （与运算：第一个为true则返回第二个）');
+            out.log('false || "world" => "' + (false || 'world') + '"（或运算：第一个为false则返回第二个）');
+
+            return out.getOutput();
+        }
+
+        // ==========================================
+        // 4. 流程控制练习
+        // ==========================================
+        function practiceFlowControl() {
+            const out = new OutputCollector();
+            out.log('=== 流程控制练习 ===');
+            out.emptyLine();
+
+            // if-else 条件判断
+            out.log('--- if-else 条件判断 ---');
+            let score = 85;
+            out.log('score = ' + score);
+            if (score >= 90) {
+                out.log('评级：优秀 (A)');
+            } else if (score >= 80) {
+                out.log('评级：良好 (B)'); // 85 >= 80，会执行这里
+            } else if (score >= 60) {
+                out.log('评级：及格 (C)');
+            } else {
+                out.log('评级：不及格 (D)');
+            }
+            out.emptyLine();
+
+            // 三元运算符（简洁的条件表达式）
+            let age = 18;
+            out.log('age = ' + age);
+            out.log('status = ' + (age >= 18 ? '成年人' : '未成年人'));
+            out.emptyLine();
+
+            // for 循环
+            out.log('--- for 循环 ---');
+            out.log('for (let i = 1; i <= 5; i++) {');
+            out.log('  console.log(i);');
+            out.log('}');
+            out.log('输出：');
+            for (let i = 1; i <= 5; i++) {
+                out.log('  i = ' + i);
+            }
+            out.emptyLine();
+
+            // for...of 遍历数组
+            out.log('--- for...of 遍历数组 ---');
+            let colors = ['红', '绿', '蓝'];
+            out.log('colors = ["红", "绿", "蓝"]');
+            for (let color of colors) {
+                out.log('  颜色：' + color);
+            }
+            out.emptyLine();
+
+            // while 循环
+            out.log('--- while 循环 ---');
+            out.log('let n = 3;');
+            out.log('while (n > 0) {');
+            out.log('  console.log(n);');
+            out.log('  n--;');
+            out.log('}');
+            out.log('输出：');
+            let n = 3;
+            while (n > 0) {
+                out.log('  n = ' + n);
+                n--;
+            }
+            out.emptyLine();
+
+            // do...while 循环（至少执行一次）
+            out.log('--- do...while 循环 ---');
+            out.log('let m = 1;');
+            out.log('do {');
+            out.log('  console.log(m);');
+            out.log('  m++;');
+            out.log('} while (m <= 3);');
+            out.log('输出：');
+            let m = 1;
+            do {
+                out.log('  m = ' + m);
+                m++;
+            } while (m <= 3);
+            out.emptyLine();
+
+            // break 和 continue
+            out.log('--- break 和 continue ---');
+            out.log('// break：立即退出循环');
+            out.log('for (let i = 1; i <= 5; i++) {');
+            out.log('  if (i === 3) break;');
+            out.log('  console.log(i);');
+            out.log('}');
+            out.log('输出：');
+            for (let i = 1; i <= 5; i++) {
+                if (i === 3) break;
+                out.log('  i = ' + i);
+            }
+            out.emptyLine();
+            out.log('// continue：跳过当前迭代，继续下一次');
+            out.log('for (let i = 1; i <= 5; i++) {');
+            out.log('  if (i === 3) continue;');
+            out.log('  console.log(i);');
+            out.log('}');
+            out.log('输出：');
+            for (let i = 1; i <= 5; i++) {
+                if (i === 3) continue;
+                out.log('  i = ' + i);
+            }
+
+            return out.getOutput();
+        }
+
+        // ==========================================
+        // 5. 函数练习
+        // ==========================================
+        function practiceFunctions() {
+            const out = new OutputCollector();
+            out.log('=== 函数练习 ===');
+            out.emptyLine();
+
+            // 普通函数声明（函数提升：可以在声明前调用）
+            out.log('--- 普通函数声明 ---');
+            out.log('function add(a, b) {');
+            out.log('  return a + b;');
+            out.log('}');
+            // 函数声明
+            function add(a, b) {
+                return a + b;
+            }
+            out.log('add(2, 3) => ' + add(2, 3));
+            out.emptyLine();
+
+            // 函数表达式（赋值给变量）
+            out.log('--- 函数表达式 ---');
+            out.log('const multiply = function(a, b) {');
+            out.log('  return a * b;');
+            out.log('};');
+            const multiply = function(a, b) {
+                return a * b;
+            };
+            out.log('multiply(4, 5) => ' + multiply(4, 5));
+            out.emptyLine();
+
+            // 箭头函数（ES6简洁写法）
+            out.log('--- 箭头函数 ---');
+            out.log('// 基本形式');
+            out.log('const square = (x) => {');
+            out.log('  return x * x;');
+            out.log('};');
+            const square = (x) => {
+                return x * x;
+            };
+            out.log('square(5) => ' + square(5));
+            out.emptyLine();
+
+            out.log('// 简写形式（单参数可省略括号，单表达式可省略return）');
+            out.log('const double = x => x * 2;');
+            const double = x => x * 2;
+            out.log('double(7) => ' + double(7));
+            out.emptyLine();
+
+            out.log('// 箭头函数常用于数组方法');
+            let numbers = [1, 2, 3, 4, 5];
+            out.log('numbers = [' + numbers.join(', ') + ']');
+            out.log('numbers.map(x => x * x) => [' + numbers.map(x => x * x).join(', ') + ']');
+            out.log('numbers.filter(x => x > 2) => [' + numbers.filter(x => x > 2).join(', ') + ']');
+            out.emptyLine();
+
+            // 默认参数
+            out.log('--- 默认参数 ---');
+            out.log('function greet(name = "访客") {');
+            out.log('  return "你好，" + name + "！";');
+            out.log('}');
+            function greet(name = '访客') {
+                return '你好，' + name + '！';
+            }
+            out.log('greet() => "' + greet() + '"');
+            out.log('greet("小明") => "' + greet('小明') + '"');
+            out.emptyLine();
+
+            // 剩余参数（...）
+            out.log('--- 剩余参数 ---');
+            out.log('function sumAll(...numbers) {');
+            out.log('  let total = 0;');
+            out.log('  for (let n of numbers) total += n;');
+            out.log('  return total;');
+            out.log('}');
+            function sumAll(...numbers) {
+                let total = 0;
+                for (let n of numbers) total += n;
+                return total;
+            }
+            out.log('sumAll(1, 2, 3, 4) => ' + sumAll(1, 2, 3, 4));
+            out.emptyLine();
+
+            // 函数作为参数（回调函数）
+            out.log('--- 回调函数 ---');
+            out.log('function execute(fn, a, b) {');
+            out.log('  return fn(a, b);');
+            out.log('}');
+            function execute(fn, a, b) {
+                return fn(a, b);
+            }
+            out.log('execute((a, b) => a - b, 10, 4) => ' + execute((a, b) => a - b, 10, 4));
+
+            return out.getOutput();
+        }
+
+        // ==========================================
+        // 主程序：执行所有练习并显示结果
+        // ==========================================
+
+        // 定义每个练习对应的源代码文本（用于页面显示）
+        const sourceCodes = {
+            code1: `// var：函数作用域，可重复声明
+var name = 'Alice';
+var name = 'Bob'; // 允许重复声明
+
+// let：块级作用域，可重新赋值
+let age = 20;
+age = 21;
+
+// const：块级作用域，不可重新赋值
+const PI = 3.14159;
+// PI = 3.14; // 报错！
+
+// 块级作用域演示
+if (true) {
+    var varInBlock = 'var在块内';
+    let letInBlock = 'let在块内';
+}
+// varInBlock 可以访问，letInBlock 不能访问`,
+
+            code2: `// 数字
+let num = 42;
+let floatNum = 3.14;
+
+// 字符串
+let str = 'Hello, JavaScript!';
+let templateStr = \`当前数字是：\${num}\`;
+
+// 布尔
+let isActive = true;
+
+// 数组
+let fruits = ['苹果', '香蕉', '橙子'];
+
+// 对象
+let person = {
+    name: '张三',
+    age: 25,
+    hobbies: ['读书', '编程'],
+    sayHello: function() {
+        return '你好，我是' + this.name;
+    }
+};`,
+
+            code3: `// 算术表达式
+let a = 10, b = 3;
+a + b   // 13
+a - b   // 7
+a * b   // 30
+a / b   // 3.333...
+a % b   // 1 (取余)
+a ** b  // 1000 (幂运算)
+
+// 比较表达式
+let x = 5, y = '5';
+x == y   // true  (松散相等)
+x === y  // false (严格相等，推荐)
+x > 3    // true
+x <= 5   // true
+
+// 逻辑表达式
+let p = true, q = false;
+p && q  // false (与)
+p || q  // true  (或)
+!p      // false (非)`,
+
+            code4: `// if-else 条件判断
+let score = 85;
+if (score >= 90) {
+    // 优秀
+} else if (score >= 80) {
+    // 良好 - 会执行这里
+} else {
+    // 其他
+}
+
+// for 循环
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+// for...of 遍历数组
+for (let color of colors) { }
+
+// while 循环
+while (n > 0) { n--; }
+
+// do...while 循环（至少执行一次）
+do { } while (条件);
+
+// break 跳出循环 / continue 跳过当前`,
+
+            code5: `// 普通函数声明
+function add(a, b) {
+    return a + b;
+}
+
+// 函数表达式
+const multiply = function(a, b) {
+    return a * b;
+};
+
+// 箭头函数
+const square = (x) => { return x * x; };
+const double = x => x * 2; // 简写
+
+// 默认参数
+function greet(name = '访客') { }
+
+// 剩余参数
+function sumAll(...numbers) { }
+
+// 回调函数
+execute((a, b) => a - b, 10, 4);`
+        };
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            // 1. 将源代码显示到页面对应的 code-block 中
+            for (let id in sourceCodes) {
+                document.getElementById(id).textContent = sourceCodes[id];
+            }
+
+            // 2. 执行练习函数，将结果显示到页面
+            document.getElementById('result1').textContent = practiceVariables();
+            document.getElementById('result2').textContent = practiceTypes();
+            document.getElementById('result3').textContent = practiceExpressions();
+            document.getElementById('result4').textContent = practiceFlowControl();
+            document.getElementById('result5').textContent = practiceFunctions();
+
+            // 3. 在控制台输出总结信息
+            console.log('%c JavaScript 基础练习已完成！', 'font-size: 16px; color: #2196F3; font-weight: bold;');
+            console.log('请打开浏览器开发者工具（F12）查看详细输出，或查看页面上的结果区域。');
+        };
+    </script>
+</body>
+</html>
